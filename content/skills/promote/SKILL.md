@@ -40,6 +40,13 @@ quirks.
     `/sync` first; `/promote` doesn't merge.
 - **Group by theme into one or more PRs.** A branch that fixes a typo + adds a
   skill + tightens a rule is three PRs. Ask before splitting.
+- **A plugin's executables are reviewed before they move (ELEMENT_CONTRACT §13).**
+  For a `kind: plugin` Element, a drifted CLI, hook or MCP-server path is
+  never promoted in the same PR as skills or docs: put it in its own PR,
+  list any new permission in the body (a new permission is a minor bump at
+  least; a changed CLI `output_version` is a major bump), and state that it
+  needs a reviewed PR before a release is tagged. Do not push it without the
+  explicit go, as for any PR.
 - **Never push without confirmation.** Show the branch name, PR title, body,
   and file list. Push + open the PR only on explicit go. If GitHub tooling
   (`gh`) is unavailable, print the exact manual `git`/PR steps instead.

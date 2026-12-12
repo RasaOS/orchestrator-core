@@ -4,6 +4,12 @@ Reverse-chronological. Each entry is a version bump.
 
 ---
 
+## 1.4.2 — 2026-12-11
+
+- `/sync`: a plugin's executables (CLI, hooks, MCP server) are install-with-approval, never silent (ELEMENT_CONTRACT §13). Shows permissions (new ones flagged) and the pinned SHA; held back without a yes.
+- `/promote`: a plugin's executable paths go in their own PR, new permissions listed.
+- `bin/check-manifest`: understands `kind: plugin` (same as core 0.1.3).
+
 ## 1.4.1 — 2026-07-12
 
 ### Fix: `kind` corrected `tenant` → `core` (SA-023 FD-003)
