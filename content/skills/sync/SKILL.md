@@ -47,6 +47,19 @@ surface drift, don't silently merge.
 - **Respect recorded overrides.** A path in `overrides[]` is intentionally
   diverged. Never overwrite it without explicit approval, even on an upstream
   change.
+- **A plugin's executables are install-with-approval (ELEMENT_CONTRACT §13).**
+  If the Element is `kind: plugin` (or its `rasa.json` lists `permissions`
+  covering `shell:exec`, `hooks:install` or an MCP server), `/sync` never
+  installs or updates a CLI, hook or MCP server silently, whatever the
+  per-file classification. Before applying any such path (everything in
+  `pack.json`: `cli`, `hooks[]`, built MCP server, plus bin/ and hook files),
+  show: the Element name and version, the full `rasa.json#permissions` list
+  (flag any permission **added** since `pinned_sha`), the **commit SHA** that
+  will be pinned (full 40 chars, never `main`), and the executable paths that
+  change. Then get an explicit yes from the user, or a recorded policy that
+  names the plugin and a version range. No yes: skip the executables, keep
+  the pin where it is, and say they were held back. Skill and content files
+  of the same plugin follow the normal flow.
 - **Never auto-commit.** Apply approved pulls to the `.claude/` working tree;
   the user reviews with `git diff`.
 - **Advance the pin only after applying.** Once the user accepts the pulls,
@@ -78,6 +91,7 @@ surface drift, don't silently merge.
 
 ## What NOT to do
 
+- Don't install or update a plugin's executables without showing permissions + pinned SHA and getting approval.
 - Don't merge silently or "resolve" a conflict without the user.
 - Don't overwrite a recorded override, `CLAUDE.md`, or any `seed.files[]` path.
 - Don't advance the pin without applying the diff. Don't auto-commit.
